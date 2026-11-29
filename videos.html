@@ -124,6 +124,95 @@ header{padding:28px 0 18px}
 .video-meta{display:flex;justify-content:space-between;gap:10px;margin-top:12px;color:#77778f;font-size:10px}
 .quality{color:#00d9ff}
 
+/* SHORT VIDEOS */
+.shorts-section{padding-bottom:45px}
+.shorts-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
+    gap:16px;
+}
+.short-card{
+    display:block;
+    text-decoration:none;
+    color:#fff;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:17px;
+    background:rgba(14,14,29,.82);
+    transition:.25s;
+    cursor:pointer;
+}
+.short-card:hover{
+    transform:translateY(-5px);
+    border-color:rgba(123,44,255,.55);
+    box-shadow:0 10px 30px rgba(123,44,255,.15);
+}
+.short-thumbnail{
+    position:relative;
+    width:100%;
+    aspect-ratio:9/16;
+    overflow:hidden;
+    background:#11111d;
+}
+.short-thumbnail img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:.3s;
+}
+.short-card:hover .short-thumbnail img{transform:scale(1.045)}
+.short-play-icon{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(transparent,rgba(0,0,0,.30));
+}
+.short-play-circle{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding-right:2px;
+    background:rgba(123,44,255,.90);
+    box-shadow:0 0 22px rgba(123,44,255,.55);
+    font-size:19px;
+}
+.short-info{padding:11px}
+.short-title{
+    font-size:13px;
+    font-weight:bold;
+    line-height:1.8;
+    overflow:hidden;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+}
+.short-description{
+    color:#9292aa;
+    font-size:11px;
+    line-height:1.7;
+    margin-top:5px;
+    overflow:hidden;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+}
+.shorts-empty{
+    text-align:center;
+    padding:40px 20px;
+    border:1px dashed rgba(255,255,255,.10);
+    border-radius:22px;
+    background:rgba(255,255,255,.025);
+}
+.shorts-empty .empty-icon{font-size:40px;margin-bottom:12px}
+.shorts-empty h3{font-size:16px;margin-bottom:8px}
+.shorts-empty p{color:#85859d;font-size:12px}
+
 /* EMPTY */
 .empty{
     text-align:center;padding:65px 20px;border:1px dashed rgba(255,255,255,.10);
@@ -187,6 +276,7 @@ footer{border-top:1px solid rgba(255,255,255,.06);padding:22px 0 28px;text-align
     .more-info{left:14px;top:50%;bottom:auto;font-size:11px;padding:6px 9px;transform:translateY(-50%)}
     .more-info:hover{transform:translateY(-50%) scale(1.03)}
     .video-grid{grid-template-columns:1fr}
+    .shorts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
     .video-modal{padding:10px}
     .video-modal-box{padding:8px;border-radius:12px}
 }
@@ -247,6 +337,26 @@ footer{border-top:1px solid rgba(255,255,255,.06);padding:22px 0 28px;text-align
     <div id="videoGrid" class="video-grid"></div>
 </section>
 
+<!-- SHORT VIDEOS SECTION -->
+<section class="shorts-section">
+    <div class="section-title">
+        <h2>📱 شورت ویدیوها</h2>
+        <div class="line"></div>
+    </div>
+
+    <div id="shortsEmpty" class="shorts-empty">
+        <div class="empty-icon">📱</div>
+        <h3>هنوز شورت ویدیویی اضافه نشده است.</h3>
+        <p>به‌زودی شورت ویدیوهای ArsinGang اینجا قرار می‌گیرند.</p>
+    </div>
+
+    <div id="shortsError" class="error">
+        دریافت اطلاعات شورت ویدیوها با مشکل مواجه شد.
+    </div>
+
+    <div id="shortsGrid" class="shorts-grid"></div>
+</section>
+
 <div class="home-button-wrap">
     <a class="home-button" href="/">← بازگشت به صفحه اصلی</a>
 </div>
@@ -288,6 +398,7 @@ footer{border-top:1px solid rgba(255,255,255,.06);padding:22px 0 28px;text-align
 <script>
 const ADS_JSON_PATH = "/videos/ads.json";
 const JSON_PATH = "/videos/videos.json";
+const SHORTS_JSON_PATH = "/videos/shorts.json";
 
 const adSection = document.getElementById("adSection");
 const adVideo = document.getElementById("adVideo");
@@ -296,6 +407,10 @@ const moreInfo = document.getElementById("moreInfo");
 const emptyState = document.getElementById("emptyState");
 const errorState = document.getElementById("errorState");
 const videoGrid = document.getElementById("videoGrid");
+
+const shortsEmpty = document.getElementById("shortsEmpty");
+const shortsError = document.getElementById("shortsError");
+const shortsGrid = document.getElementById("shortsGrid");
 
 const videoModal = document.getElementById("videoModal");
 const videoPlayerFrame = document.getElementById("videoPlayerFrame");
@@ -615,6 +730,107 @@ function renderVideos(videos) {
     });
 }
 
+/* ================= RENDER SHORT VIDEOS ================= */
+
+function getShortThumbnail(item) {
+    if (!item.thumbnail) return "";
+
+    const thumbnail = String(item.thumbnail).trim();
+
+    if (
+        thumbnail.startsWith("http://") ||
+        thumbnail.startsWith("https://") ||
+        thumbnail.startsWith("/")
+    ) {
+        return thumbnail;
+    }
+
+    return "/videos/thumbnails/" + thumbnail;
+}
+
+function renderShorts(shorts) {
+    shortsGrid.innerHTML = "";
+
+    if (!Array.isArray(shorts) || shorts.length === 0) {
+        shortsEmpty.style.display = "block";
+        shortsGrid.style.display = "none";
+        return;
+    }
+
+    shortsEmpty.style.display = "none";
+    shortsGrid.style.display = "grid";
+
+    shorts.forEach(item => {
+        const id = String(item.id || "").trim();
+
+        // فقط شناسه‌های معتبر پذیرفته می‌شوند.
+        if (!/^short[a-zA-Z0-9_-]+$/.test(id)) return;
+
+        const card = document.createElement("a");
+        card.className = "short-card";
+
+        // آدرس اختصاصی هر شورت
+        card.href = "https://arsingang-site.arsingang.workers.dev/videos/" +
+            encodeURIComponent(id);
+
+        const thumbnail = getShortThumbnail(item);
+
+        card.innerHTML = `
+            <div class="short-thumbnail">
+                ${
+                    thumbnail
+                    ? `
+                        <img
+                            src="${escapeHTML(thumbnail)}"
+                            alt="${escapeHTML(item.title || "شورت ویدیو")}"
+                            loading="lazy">
+                    `
+                    : `
+                        <div style="
+                            width:100%;
+                            height:100%;
+                            display:flex;
+                            align-items:center;
+                            justify-content:center;
+                            color:#55556d;
+                            font-size:42px;">
+                            📱
+                        </div>
+                    `
+                }
+
+                <div class="short-play-icon">
+                    <div class="short-play-circle">▶</div>
+                </div>
+            </div>
+
+            <div class="short-info">
+                <div class="short-title">
+                    ${escapeHTML(item.title || "شورت ویدیوی ArsinGang")}
+                </div>
+
+                ${
+                    item.description
+                    ? `
+                        <div class="short-description">
+                            ${escapeHTML(item.description)}
+                        </div>
+                    `
+                    : ""
+                }
+            </div>
+        `;
+
+        shortsGrid.appendChild(card);
+    });
+
+    // اگر تمام شناسه‌ها نامعتبر بودند، حالت خالی نمایش داده شود.
+    if (!shortsGrid.children.length) {
+        shortsEmpty.style.display = "block";
+        shortsGrid.style.display = "none";
+    }
+}
+
 /* ================= LOAD JSON ================= */
 
 async function loadVideos() {
@@ -639,10 +855,36 @@ async function loadVideos() {
     }
 }
 
+/* ================= LOAD SHORTS JSON ================= */
+
+async function loadShorts() {
+    try {
+        const response = await fetch(
+            SHORTS_JSON_PATH + "?t=" + Date.now(),
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+            throw new Error("shorts.json not found");
+        }
+
+        const data = await response.json();
+
+        renderShorts(data.shorts || []);
+        shortsError.style.display = "none";
+    } catch (error) {
+        shortsEmpty.style.display = "none";
+        shortsGrid.style.display = "none";
+        shortsError.style.display = "block";
+        console.error("Shorts loading error:", error);
+    }
+}
+
 /* ================= START ================= */
 
 checkAd();
 loadVideos();
+loadShorts();
 </script>
 
 </body>
