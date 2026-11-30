@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -143,6 +144,7 @@ header{padding:28px 0 18px}
 .play-icon{
     position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
     background:linear-gradient(transparent,rgba(0,0,0,.22));
+    pointer-events:none;
 }
 .play-circle{
     width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;
@@ -161,6 +163,38 @@ header{padding:28px 0 18px}
 }
 .video-meta{display:flex;justify-content:space-between;gap:10px;margin-top:12px;color:#77778f;font-size:10px}
 .quality{color:#00d9ff}
+
+/* LIKE AND COMMENT THUMBNAIL BUTTONS */
+.thumbnail-actions{
+    position:absolute;
+    top:9px;
+    right:9px;
+    z-index:5;
+    display:flex;
+    gap:7px;
+}
+.thumbnail-action{
+    min-width:35px;
+    height:35px;
+    padding:0 9px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    border:1px solid rgba(255,255,255,.20);
+    border-radius:10px;
+    background:rgba(0,0,0,.72);
+    color:#fff;
+    font-family:inherit;
+    font-size:14px;
+    cursor:pointer;
+    transition:.2s;
+    backdrop-filter:blur(5px);
+}
+.thumbnail-action:hover{background:rgba(123,44,255,.85);border-color:#b77cff}
+.thumbnail-action.like-action.liked{color:#ff4d75;border-color:rgba(255,77,117,.65)}
+.thumbnail-action:disabled{opacity:.55;cursor:not-allowed}
+.thumbnail-action-count{font-size:10px}
 
 /* SHORT VIDEOS */
 .shorts-section{padding-bottom:45px;scroll-margin-top:20px}
@@ -207,6 +241,7 @@ header{padding:28px 0 18px}
     align-items:center;
     justify-content:center;
     background:linear-gradient(transparent,rgba(0,0,0,.30));
+    pointer-events:none;
 }
 .short-play-circle{
     width:48px;
@@ -304,6 +339,7 @@ header{padding:28px 0 18px}
 .short-like-button.liked{
     background:rgba(123,44,255,.35);
     border-color:#b77cff;
+    color:#ff4d75;
 }
 .short-like-button:disabled{opacity:.55;cursor:not-allowed}
 .short-like-count{color:#aaaac0;font-size:12px}
@@ -356,6 +392,70 @@ header{padding:28px 0 18px}
     padding:35px 15px;
     line-height:2;
 }
+
+/* LONG VIDEO COMMENTS */
+.video-interactions{
+    padding:18px 5px 8px;
+    margin-top:15px;
+    border-top:1px solid rgba(255,255,255,.08);
+}
+.video-interactions-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:18px;
+}
+.video-modal-like{
+    border:1px solid rgba(123,44,255,.45);
+    background:rgba(123,44,255,.15);
+    color:#fff;
+    border-radius:12px;
+    padding:10px 16px;
+    font-family:inherit;
+    font-size:13px;
+    cursor:pointer;
+}
+.video-modal-like.liked{color:#ff4d75;border-color:#ff4d75}
+.video-modal-like:disabled{opacity:.55;cursor:not-allowed}
+.video-modal-like-count{color:#aaaac0;font-size:12px}
+.video-comments h3{font-size:16px;margin-bottom:14px}
+.video-comment-form{display:flex;flex-direction:column;gap:10px}
+.video-comment-input{
+    width:100%;
+    min-height:85px;
+    resize:vertical;
+    padding:13px;
+    color:#fff;
+    background:rgba(0,0,0,.25);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:12px;
+    outline:none;
+    font-family:inherit;
+    font-size:13px;
+}
+.video-comment-input:focus{border-color:#7b2cff}
+.video-comment-submit{
+    align-self:flex-start;
+    padding:10px 20px;
+    color:#fff;
+    background:linear-gradient(135deg,#7b2cff,#5420bd);
+    border:0;
+    border-radius:10px;
+    font-family:inherit;
+    cursor:pointer;
+}
+.video-comment-submit:disabled{opacity:.5;cursor:not-allowed}
+.video-comments-message{color:#aaaac0;font-size:12px;line-height:1.8;margin-top:8px}
+.video-comments-list{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.video-comment-item{
+    padding:13px;
+    border:1px solid rgba(255,255,255,.07);
+    background:rgba(255,255,255,.025);
+    border-radius:12px;
+}
+.video-comment-user{font-size:12px;color:#00d9ff;margin-bottom:7px;font-weight:bold}
+.video-comment-text{font-size:13px;color:#ddd;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
 
 /* EMPTY */
 .empty{
@@ -466,7 +566,6 @@ footer{border-top:1px solid rgba(255,255,255,.06);padding:22px 0 28px;text-align
     </div>
 </section>
 
-<!-- VIDEO SECTION NAVIGATION -->
 <nav class="video-section-nav" aria-label="انتخاب بخش ویدیوها">
     <a href="#longVideosSection">🎬 ویدیوهای معمولی</a>
     <a href="#shortsSection" class="shorts-nav-link">📱 شورت ویدیوها</a>
@@ -510,7 +609,6 @@ footer{border-top:1px solid rgba(255,255,255,.06);padding:22px 0 28px;text-align
     <div id="shortsGrid" class="shorts-grid"></div>
 </section>
 
-<!-- SHORT DETAIL PAGE -->
 <section class="short-detail-section" id="shortDetailSection">
     <div class="short-detail-box">
         <div id="shortDetailError" class="short-detail-error">
@@ -529,14 +627,14 @@ footer{border-top:1px solid rgba(255,255,255,.06);padding:22px 0 28px;text-align
             <h1 id="shortDetailTitle" class="short-detail-title"></h1>
             <p id="shortDetailDescription" class="short-detail-description"></p>
 
-            <div class="short-detail-actions">
+            <div class="short-detail-actions" id="shortDetailActions">
                 <button id="shortLikeButton" class="short-like-button" type="button">
                     ♡ لایک
                 </button>
                 <span id="shortLikeCount" class="short-like-count">۰ لایک</span>
             </div>
 
-            <div class="short-comments">
+            <div class="short-comments" id="shortCommentsSection">
                 <h3>💬 نظرات</h3>
 
                 <form id="shortCommentForm" class="short-comment-form">
@@ -568,7 +666,6 @@ footer{border-top:1px solid rgba(255,255,255,.06);padding:22px 0 28px;text-align
 <footer>© 2026 ArsinGang — All Rights Reserved</footer>
 </div>
 
-<!-- VIDEO MODAL -->
 <div
     id="videoModal"
     class="video-modal"
@@ -595,6 +692,34 @@ footer{border-top:1px solid rgba(255,255,255,.06);padding:22px 0 28px;text-align
                 referrerpolicy="strict-origin-when-cross-origin"
             ></iframe>
         </div>
+
+        <div class="video-interactions" id="videoInteractions" style="display:none;">
+            <div class="video-interactions-actions" id="videoInteractionsActions">
+                <button id="videoModalLike" class="video-modal-like" type="button">♡ لایک</button>
+                <span id="videoModalLikeCount" class="video-modal-like-count">۰ لایک</span>
+            </div>
+
+            <div class="video-comments" id="videoCommentsSection">
+                <h3>💬 نظرات</h3>
+
+                <form id="videoCommentForm" class="video-comment-form">
+                    <textarea
+                        id="videoCommentInput"
+                        class="video-comment-input"
+                        maxlength="500"
+                        placeholder="نظر خودت رو بنویس..."
+                        required
+                    ></textarea>
+
+                    <button id="videoCommentSubmit" class="video-comment-submit" type="submit">
+                        ارسال نظر
+                    </button>
+                </form>
+
+                <div id="videoCommentsMessage" class="video-comments-message"></div>
+                <div id="videoCommentsList" class="video-comments-list"></div>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -605,6 +730,7 @@ const SHORTS_JSON_PATH = "/videos/shorts.json";
 
 const SHORTS_VIDEO_BASE = "https://arsingang.github.io/videos/shorts/";
 const SHORTS_API = "/api/shorts";
+const VIDEO_API = "/api/videos";
 
 const adSection = document.getElementById("adSection");
 const adVideo = document.getElementById("adVideo");
@@ -621,6 +747,17 @@ const shortsGrid = document.getElementById("shortsGrid");
 const videoModal = document.getElementById("videoModal");
 const videoPlayerFrame = document.getElementById("videoPlayerFrame");
 const videoModalClose = document.getElementById("videoModalClose");
+
+const videoInteractions = document.getElementById("videoInteractions");
+const videoInteractionsActions = document.getElementById("videoInteractionsActions");
+const videoModalLike = document.getElementById("videoModalLike");
+const videoModalLikeCount = document.getElementById("videoModalLikeCount");
+const videoCommentsSection = document.getElementById("videoCommentsSection");
+const videoCommentForm = document.getElementById("videoCommentForm");
+const videoCommentInput = document.getElementById("videoCommentInput");
+const videoCommentSubmit = document.getElementById("videoCommentSubmit");
+const videoCommentsMessage = document.getElementById("videoCommentsMessage");
+const videoCommentsList = document.getElementById("videoCommentsList");
 
 const shortDetailSection = document.getElementById("shortDetailSection");
 const shortDetailError = document.getElementById("shortDetailError");
@@ -639,9 +776,18 @@ const shortCommentsList = document.getElementById("shortCommentsList");
 let adStarted = false;
 let adLoading = false;
 let previousFocus = null;
+
 let currentShortId = null;
 let currentShortLiked = false;
 let currentShortLikes = 0;
+let currentShortItem = null;
+
+let currentVideoItem = null;
+let currentVideoLiked = false;
+let currentVideoLikes = 0;
+
+const videoInteractionCache = new Map();
+const shortInteractionCache = new Map();
 
 /* ================= AD ================= */
 
@@ -753,6 +899,74 @@ function escapeHTML(value) {
         .replace(/'/g, "&#039;");
 }
 
+/* ================= AUTH ================= */
+
+function getAuthHeaders(json = false) {
+    const headers = {};
+
+    if (json) {
+        headers["Content-Type"] = "application/json";
+    }
+
+    const token = localStorage.getItem("arsin_user_token");
+
+    if (token) {
+        headers["Authorization"] = "Bearer " + token;
+    }
+
+    return headers;
+}
+
+/* ================= API HELPERS ================= */
+
+async function apiGet(base, idKey, id) {
+    const response = await fetch(
+        base + "?" + idKey + "=" + encodeURIComponent(id),
+        {
+            method: "GET",
+            headers: getAuthHeaders(),
+            cache: "no-store"
+        }
+    );
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        throw new Error(data.error || "خطا در دریافت اطلاعات");
+    }
+
+    return data;
+}
+
+async function apiPost(path, body) {
+    const response = await fetch(path, {
+        method: "POST",
+        headers: getAuthHeaders(true),
+        body: JSON.stringify(body)
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        throw new Error(data.error || "درخواست با مشکل مواجه شد.");
+    }
+
+    return data;
+}
+
+function getLikeCount(data) {
+    if (typeof data.likes === "number") return data.likes;
+    if (typeof data.likeCount === "number") return data.likeCount;
+    if (Array.isArray(data.likes)) return data.likes.length;
+    return 0;
+}
+
+function getLikedState(data) {
+    if (data.liked !== undefined) return Boolean(data.liked);
+    if (data.userLiked !== undefined) return Boolean(data.userLiked);
+    return false;
+}
+
 /* ================= VIDEO URL ================= */
 
 function getVideoURL(url) {
@@ -790,9 +1004,164 @@ function getAparatEmbedURL(item) {
         encodeURIComponent(id) + "/vt/frame";
 }
 
+/* ================= VIDEO COMMENTS RENDER ================= */
+
+function renderVideoComments(comments) {
+    videoCommentsList.innerHTML = "";
+
+    if (!Array.isArray(comments) || comments.length === 0) {
+        videoCommentsList.innerHTML = `
+            <div class="video-comments-message">
+                هنوز نظری ثبت نشده است.
+            </div>
+        `;
+        return;
+    }
+
+    comments.forEach(comment => {
+        const item = document.createElement("div");
+        item.className = "video-comment-item";
+
+        const username = document.createElement("div");
+        username.className = "video-comment-user";
+        username.textContent = comment.username || "کاربر";
+
+        const content = document.createElement("div");
+        content.className = "video-comment-text";
+        content.textContent = comment.comment || "";
+
+        item.appendChild(username);
+        item.appendChild(content);
+        videoCommentsList.appendChild(item);
+    });
+}
+
+/* ================= VIDEO INTERACTIONS ================= */
+
+function updateVideoLikeUI() {
+    videoModalLike.classList.toggle("liked", currentVideoLiked);
+    videoModalLike.textContent = currentVideoLiked ? "♥ لایک شده" : "♡ لایک";
+    videoModalLikeCount.textContent =
+        currentVideoLikes.toLocaleString("fa-IR") + " لایک";
+}
+
+async function loadVideoInteractions(videoId) {
+    const data = await apiGet(VIDEO_API, "videoId", videoId);
+
+    currentVideoLikes = getLikeCount(data);
+    currentVideoLiked = getLikedState(data);
+
+    const comments = Array.isArray(data.comments) ? data.comments : [];
+
+    videoInteractionCache.set(videoId, {
+        likes: currentVideoLikes,
+        liked: currentVideoLiked
+    });
+
+    updateVideoLikeUI();
+    renderVideoComments(comments);
+    videoCommentsMessage.textContent = "";
+}
+
+async function toggleVideoLike() {
+    if (!currentVideoItem || videoModalLike.disabled) return;
+
+    const token = localStorage.getItem("arsin_user_token");
+
+    if (!token) {
+        videoCommentsMessage.textContent =
+            "برای لایک کردن باید ابتدا وارد حساب کاربری خودت بشی.";
+        return;
+    }
+
+    const videoId = String(currentVideoItem.id || "");
+    const previousLiked = currentVideoLiked;
+    const previousCount = currentVideoLikes;
+
+    currentVideoLiked = !currentVideoLiked;
+    currentVideoLikes += currentVideoLiked ? 1 : -1;
+
+    if (currentVideoLikes < 0) currentVideoLikes = 0;
+
+    updateVideoLikeUI();
+    videoModalLike.disabled = true;
+
+    try {
+        await apiPost(VIDEO_API + "/like", {
+            videoId,
+            action: currentVideoLiked ? "like" : "unlike"
+        });
+
+        videoInteractionCache.set(videoId, {
+            likes: currentVideoLikes,
+            liked: currentVideoLiked
+        });
+
+        videoCommentsMessage.textContent = "";
+    } catch (error) {
+        currentVideoLiked = previousLiked;
+        currentVideoLikes = previousCount;
+        updateVideoLikeUI();
+
+        videoCommentsMessage.textContent =
+            error.message || "ثبت لایک انجام نشد.";
+    } finally {
+        videoModalLike.disabled = false;
+    }
+}
+
+videoModalLike.addEventListener("click", toggleVideoLike);
+
+videoCommentForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    if (!currentVideoItem || videoCommentSubmit.disabled) return;
+
+    const token = localStorage.getItem("arsin_user_token");
+
+    if (!token) {
+        videoCommentsMessage.textContent =
+            "برای ارسال نظر باید ابتدا وارد حساب کاربری خودت بشی.";
+        return;
+    }
+
+    const comment = videoCommentInput.value.trim();
+
+    if (!comment) {
+        videoCommentsMessage.textContent = "متن نظر را وارد کن.";
+        return;
+    }
+
+    if (comment.length > 500) {
+        videoCommentsMessage.textContent =
+            "متن نظر نمی‌تواند بیشتر از ۵۰۰ کاراکتر باشد.";
+        return;
+    }
+
+    videoCommentSubmit.disabled = true;
+    videoCommentsMessage.textContent = "در حال ارسال نظر...";
+
+    try {
+        await apiPost(VIDEO_API + "/comments", {
+            videoId: String(currentVideoItem.id),
+            comment
+        });
+
+        videoCommentInput.value = "";
+        videoCommentsMessage.textContent = "نظر با موفقیت ثبت شد.";
+
+        await loadVideoInteractions(String(currentVideoItem.id));
+    } catch (error) {
+        videoCommentsMessage.textContent =
+            error.message || "ارسال نظر با مشکل مواجه شد.";
+    } finally {
+        videoCommentSubmit.disabled = false;
+    }
+});
+
 /* ================= OPEN / CLOSE PLAYER ================= */
 
-function openVideo(item) {
+function openVideo(item, openComments = false) {
     const embedURL = getAparatEmbedURL(item);
 
     if (!embedURL) {
@@ -808,12 +1177,53 @@ function openVideo(item) {
     }
 
     previousFocus = document.activeElement;
+    currentVideoItem = item;
+    currentVideoLiked = false;
+    currentVideoLikes = 0;
 
     videoPlayerFrame.src = embedURL;
     videoModal.classList.add("open");
     videoModal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     videoModalClose.focus();
+
+    const showLike = item.like === true;
+    const showComment = item.comment === true;
+
+    videoInteractions.style.display =
+        showLike || showComment ? "block" : "none";
+
+    videoInteractionsActions.style.display = showLike ? "flex" : "none";
+    videoCommentsSection.style.display = showComment ? "block" : "none";
+
+    videoCommentInput.value = "";
+    videoCommentsMessage.textContent = "";
+    videoCommentsList.innerHTML = "";
+
+    if (showLike) {
+        videoModalLike.disabled = false;
+        videoModalLike.classList.remove("liked");
+        videoModalLike.textContent = "♡ لایک";
+        videoModalLikeCount.textContent = "در حال دریافت...";
+    }
+
+    if (showLike || showComment) {
+        loadVideoInteractions(String(item.id)).catch(error => {
+            console.error("Video interactions error:", error);
+            videoCommentsMessage.textContent =
+                error.message || "دریافت لایک‌ها و نظرات با مشکل مواجه شد.";
+            videoModalLikeCount.textContent = "اطلاعات در دسترس نیست";
+        });
+    }
+
+    if (openComments && showComment) {
+        setTimeout(() => {
+            videoCommentsSection.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }, 250);
+    }
 }
 
 function closeVideo() {
@@ -821,6 +1231,7 @@ function closeVideo() {
     videoModal.setAttribute("aria-hidden", "true");
     videoPlayerFrame.src = "about:blank";
     document.body.style.overflow = "";
+    currentVideoItem = null;
 
     if (previousFocus && typeof previousFocus.focus === "function") {
         previousFocus.focus();
@@ -869,6 +1280,9 @@ function renderVideos(videos) {
 
         card.addEventListener("click", function (event) {
             event.preventDefault();
+
+            if (event.target.closest(".thumbnail-action")) return;
+
             openVideo(item);
         });
 
@@ -900,6 +1314,36 @@ function renderVideos(videos) {
 
                 <div class="play-icon">
                     <div class="play-circle">▶</div>
+                </div>
+
+                <div class="thumbnail-actions">
+                    ${
+                        item.like === true
+                        ? `
+                            <button
+                                class="thumbnail-action like-action"
+                                type="button"
+                                aria-label="لایک ویدیو"
+                                data-video-like>
+                                ♡
+                            </button>
+                        `
+                        : ""
+                    }
+
+                    ${
+                        item.comment === true
+                        ? `
+                            <button
+                                class="thumbnail-action"
+                                type="button"
+                                aria-label="نظرات ویدیو"
+                                data-video-comment>
+                                💬
+                            </button>
+                        `
+                        : ""
+                    }
                 </div>
 
                 ${
@@ -944,6 +1388,83 @@ function renderVideos(videos) {
             </div>
         `;
 
+        const likeButton = card.querySelector("[data-video-like]");
+        const commentButton = card.querySelector("[data-video-comment]");
+
+        if (likeButton) {
+            const cached = videoInteractionCache.get(String(item.id));
+
+            if (cached) {
+                likeButton.classList.toggle("liked", cached.liked);
+                likeButton.textContent = cached.liked ? "♥" : "♡";
+            }
+
+            likeButton.addEventListener("click", async function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+
+                if (likeButton.disabled) return;
+
+                const token = localStorage.getItem("arsin_user_token");
+
+                if (!token) {
+                    openVideo(item);
+                    videoCommentsMessage.textContent =
+                        "برای لایک کردن باید ابتدا وارد حساب کاربری خودت بشی.";
+                    return;
+                }
+
+                likeButton.disabled = true;
+
+                try {
+                    const data = await apiGet(
+                        VIDEO_API,
+                        "videoId",
+                        String(item.id)
+                    );
+
+                    let liked = getLikedState(data);
+
+                    const action = liked ? "unlike" : "like";
+
+                    await apiPost(VIDEO_API + "/like", {
+                        videoId: String(item.id),
+                        action
+                    });
+
+                    liked = !liked;
+
+                    const count = Math.max(
+                        0,
+                        getLikeCount(data) + (liked ? 1 : -1)
+                    );
+
+                    videoInteractionCache.set(String(item.id), {
+                        likes: count,
+                        liked
+                    });
+
+                    likeButton.classList.toggle("liked", liked);
+                    likeButton.textContent = liked ? "♥" : "♡";
+                } catch (error) {
+                    console.error("Video card like error:", error);
+                    openVideo(item);
+                    videoCommentsMessage.textContent =
+                        error.message || "ثبت لایک انجام نشد.";
+                } finally {
+                    likeButton.disabled = false;
+                }
+            });
+        }
+
+        if (commentButton) {
+            commentButton.addEventListener("click", function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+                openVideo(item, true);
+            });
+        }
+
         videoGrid.appendChild(card);
     });
 }
@@ -964,6 +1485,66 @@ function getShortThumbnail(item) {
     }
 
     return "/videos/thumbnails/" + thumbnail;
+}
+
+/* ================= SHORT CARD LIKE ================= */
+
+async function loadShortCardLike(shortId, button) {
+    try {
+        const data = await apiGet(SHORTS_API, "shortId", shortId);
+        const liked = getLikedState(data);
+        const count = getLikeCount(data);
+
+        shortInteractionCache.set(shortId, { liked, likes: count });
+
+        button.classList.toggle("liked", liked);
+        button.textContent = liked ? "♥" : "♡";
+    } catch (error) {
+        console.error("Short card like loading error:", error);
+    }
+}
+
+async function toggleShortCardLike(shortId, button) {
+    if (button.disabled) return;
+
+    const token = localStorage.getItem("arsin_user_token");
+
+    if (!token) {
+        window.location.href = "/videos/" + encodeURIComponent(shortId);
+        return;
+    }
+
+    button.disabled = true;
+
+    try {
+        const data = await apiGet(SHORTS_API, "shortId", shortId);
+        const liked = getLikedState(data);
+        const action = liked ? "unlike" : "like";
+
+        await apiPost(SHORTS_API + "/like", {
+            shortId,
+            action
+        });
+
+        const nextLiked = !liked;
+        const count = Math.max(
+            0,
+            getLikeCount(data) + (nextLiked ? 1 : -1)
+        );
+
+        shortInteractionCache.set(shortId, {
+            liked: nextLiked,
+            likes: count
+        });
+
+        button.classList.toggle("liked", nextLiked);
+        button.textContent = nextLiked ? "♥" : "♡";
+    } catch (error) {
+        console.error("Short card like error:", error);
+        window.location.href = "/videos/" + encodeURIComponent(shortId);
+    } finally {
+        button.disabled = false;
+    }
 }
 
 /* ================= RENDER SHORTS ================= */
@@ -1018,6 +1599,36 @@ function renderShorts(shorts) {
                 <div class="short-play-icon">
                     <div class="short-play-circle">▶</div>
                 </div>
+
+                <div class="thumbnail-actions">
+                    ${
+                        item.like === true
+                        ? `
+                            <button
+                                class="thumbnail-action like-action"
+                                type="button"
+                                aria-label="لایک شورت"
+                                data-short-like>
+                                ♡
+                            </button>
+                        `
+                        : ""
+                    }
+
+                    ${
+                        item.comment === true
+                        ? `
+                            <button
+                                class="thumbnail-action"
+                                type="button"
+                                aria-label="نظرات شورت"
+                                data-short-comment>
+                                💬
+                            </button>
+                        `
+                        : ""
+                    }
+                </div>
             </div>
 
             <div class="short-info">
@@ -1036,6 +1647,34 @@ function renderShorts(shorts) {
                 }
             </div>
         `;
+
+        const likeButton = card.querySelector("[data-short-like]");
+        const commentButton = card.querySelector("[data-short-comment]");
+
+        if (likeButton) {
+            const cached = shortInteractionCache.get(id);
+
+            if (cached) {
+                likeButton.classList.toggle("liked", cached.liked);
+                likeButton.textContent = cached.liked ? "♥" : "♡";
+            } else {
+                loadShortCardLike(id, likeButton);
+            }
+
+            likeButton.addEventListener("click", function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+                toggleShortCardLike(id, likeButton);
+            });
+        }
+
+        if (commentButton) {
+            commentButton.addEventListener("click", function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+                window.location.href = "/videos/" + encodeURIComponent(id);
+            });
+        }
 
         shortsGrid.appendChild(card);
     });
@@ -1103,55 +1742,12 @@ async function loadShorts() {
 
 /* ================= SHORTS API ================= */
 
-function getAuthHeaders(json = false) {
-    const headers = {};
-
-    if (json) {
-        headers["Content-Type"] = "application/json";
-    }
-
-    const token = localStorage.getItem("arsin_user_token");
-
-    if (token) {
-        headers["Authorization"] = "Bearer " + token;
-    }
-
-    return headers;
-}
-
 async function shortsApiGet(shortId) {
-    const response = await fetch(
-        SHORTS_API + "?shortId=" + encodeURIComponent(shortId),
-        {
-            method: "GET",
-            headers: getAuthHeaders(),
-            cache: "no-store"
-        }
-    );
-
-    const data = await response.json().catch(() => ({}));
-
-    if (!response.ok) {
-        throw new Error(data.error || "خطا در دریافت اطلاعات شورت");
-    }
-
-    return data;
+    return apiGet(SHORTS_API, "shortId", shortId);
 }
 
 async function shortsApiPost(path, body) {
-    const response = await fetch(path, {
-        method: "POST",
-        headers: getAuthHeaders(true),
-        body: JSON.stringify(body)
-    });
-
-    const data = await response.json().catch(() => ({}));
-
-    if (!response.ok) {
-        throw new Error(data.error || "درخواست با مشکل مواجه شد.");
-    }
-
-    return data;
+    return apiPost(path, body);
 }
 
 /* ================= SHORT DETAIL ================= */
@@ -1159,7 +1755,6 @@ async function shortsApiPost(path, body) {
 function getShortVideoURL(item) {
     const filename = String(item.video || "").trim();
 
-    // فقط نام فایل MP4 مجاز است؛ نه مسیر دلخواه و نه URL خارجی.
     if (!/^[a-zA-Z0-9_-]+\.mp4$/i.test(filename)) {
         return "";
     }
@@ -1216,32 +1811,28 @@ function renderShortComments(comments) {
 function updateShortLikeUI() {
     shortLikeButton.classList.toggle("liked", currentShortLiked);
     shortLikeButton.textContent = currentShortLiked ? "♥ لایک شده" : "♡ لایک";
-    shortLikeCount.textContent = currentShortLikes.toLocaleString("fa-IR") + " لایک";
+    shortLikeCount.textContent =
+        currentShortLikes.toLocaleString("fa-IR") + " لایک";
 }
 
 async function loadShortInteractions() {
     try {
         const data = await shortsApiGet(currentShortId);
 
-        const likes = Array.isArray(data.likes) ? data.likes : [];
+        currentShortLikes = getLikeCount(data);
+        currentShortLiked = getLikedState(data);
+
         const comments = Array.isArray(data.comments) ? data.comments : [];
-
-        currentShortLikes = Number(
-            data.likeCount !== undefined
-                ? data.likeCount
-                : likes.length
-        ) || 0;
-
-        currentShortLiked = Boolean(
-            data.liked !== undefined
-                ? data.liked
-                : data.userLiked
-        );
 
         updateShortLikeUI();
         renderShortComments(comments);
 
         shortCommentsMessage.textContent = "";
+
+        shortInteractionCache.set(currentShortId, {
+            likes: currentShortLikes,
+            liked: currentShortLiked
+        });
     } catch (error) {
         console.error("Short interactions error:", error);
         shortCommentsMessage.textContent =
@@ -1255,6 +1846,7 @@ async function loadShortDetail(shortId) {
     currentShortId = shortId;
     currentShortLiked = false;
     currentShortLikes = 0;
+    currentShortItem = null;
 
     shortDetailError.style.display = "none";
     shortDetailContent.style.display = "none";
@@ -1272,6 +1864,8 @@ async function loadShortDetail(shortId) {
             throw new Error("این شورت ویدیو در فهرست پیدا نشد.");
         }
 
+        currentShortItem = item;
+
         const videoURL = getShortVideoURL(item);
 
         if (!videoURL) {
@@ -1284,6 +1878,12 @@ async function loadShortDetail(shortId) {
         shortDetailDescription.textContent =
             item.description || "";
 
+        document.getElementById("shortDetailActions").style.display =
+            item.like === true ? "flex" : "none";
+
+        document.getElementById("shortCommentsSection").style.display =
+            item.comment === true ? "block" : "none";
+
         shortDetailPlayer.pause();
         shortDetailPlayer.removeAttribute("src");
         shortDetailPlayer.load();
@@ -1292,7 +1892,9 @@ async function loadShortDetail(shortId) {
 
         shortDetailContent.style.display = "block";
 
-        await loadShortInteractions();
+        if (item.like === true || item.comment === true) {
+            await loadShortInteractions();
+        }
     } catch (error) {
         console.error("Short detail error:", error);
         showShortDetailError(
@@ -1333,6 +1935,11 @@ shortLikeButton.addEventListener("click", async function () {
                 action: currentShortLiked ? "like" : "unlike"
             }
         );
+
+        shortInteractionCache.set(currentShortId, {
+            likes: currentShortLikes,
+            liked: currentShortLiked
+        });
 
         shortCommentsMessage.textContent = "";
     } catch (error) {
