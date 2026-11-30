@@ -6,7 +6,9 @@
       "url": "https://www.aparat.com/v/uba54sq",
       "embed": "https://www.aparat.com/video/video/embed/videohash/uba54sq/vt/frame",
       "thumbnail": "IMG_20261121_072401_037.jpg",
-      "duration": "20:40"
+      "duration": "20:40",
+      "like": true,
+      "comment": true
     },
     {
       "id": "rafc9l7",
@@ -14,7 +16,9 @@
       "url": "https://www.aparat.com/v/rafc9l7",
       "embed": "https://www.aparat.com/video/video/embed/videohash/rafc9l7/vt/frame",
       "thumbnail": "image gang.png",
-      "duration": "13:49"
+      "duration": "13:49",
+      "like": true,
+      "comment": true
     },
     {
       "id": "vub5zuk",
@@ -22,7 +26,9 @@
       "url": "https://www.aparat.com/v/vub5zuk",
       "embed": "https://www.aparat.com/video/video/embed/videohash/vub5zuk/vt/frame",
       "thumbnail": "چالشی.png",
-      "duration": "22:06"
+      "duration": "22:06",
+      "like": true,
+      "comment": true
     },
     {
       "id": "rlnjs75",
@@ -30,7 +36,9 @@
       "url": "https://www.aparat.com/v/rlnjs75",
       "embed": "https://www.aparat.com/video/video/embed/videohash/rlnjs75/vt/frame",
       "thumbnail": "مود.png",
-      "duration": "12:44"
+      "duration": "12:44",
+      "like": true,
+      "comment": true
     },
     {
       "id": "ejf0g9g",
@@ -38,7 +46,9 @@
       "url": "https://www.aparat.com/v/ejf0g9g",
       "embed": "https://www.aparat.com/video/video/embed/videohash/ejf0g9g/vt/frame",
       "thumbnail": "thumbnail parasa video.png",
-      "duration": "16:23"
+      "duration": "16:23",
+      "like": true,
+      "comment": true
     },
     {
       "id": "act7b45",
@@ -46,7 +56,9 @@
       "url": "https://www.aparat.com/v/act7b45",
       "embed": "https://www.aparat.com/video/video/embed/videohash/act7b45/vt/frame",
       "thumbnail": "تامنیل ویدیو..png",
-      "duration": "15:19"
+      "duration": "15:19",
+      "like": true,
+      "comment": true
     },
     {
       "id": "iow3l78",
@@ -54,7 +66,9 @@
       "url": "https://www.aparat.com/v/iow3l78",
       "embed": "https://www.aparat.com/video/video/embed/videohash/iow3l78/vt/frame",
       "thumbnail": "tumbnail.png",
-      "duration": "15:50"
+      "duration": "15:50",
+      "like": true,
+      "comment": true
     },
     {
       "id": "upql07d",
@@ -62,7 +76,9 @@
       "url": "https://www.aparat.com/v/upql07d",
       "embed": "https://www.aparat.com/video/video/embed/videohash/upql07d/vt/frame",
       "thumbnail": "تامنیل.png",
-      "duration": "13:39"
+      "duration": "13:39",
+      "like": true,
+      "comment": true
     },
     {
       "id": "yoazj73",
@@ -70,7 +86,9 @@
       "url": "https://www.aparat.com/v/yoazj73",
       "embed": "https://www.aparat.com/video/video/embed/videohash/yoazj73/vt/frame",
       "thumbnail": "تامنیل.jpg",
-      "duration": "14:24"
+      "duration": "14:24",
+      "like": true,
+      "comment": true
     }
   ]
 }
