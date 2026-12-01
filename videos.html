@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -223,6 +222,7 @@ header{padding:28px 0 18px}
     position:relative;width:100%;max-height:75vh;
     display:flex;justify-content:center;align-items:center;
     margin:auto;background:#000;border-radius:15px;overflow:hidden;
+    touch-action:pan-y;
 }
 .short-detail-player{
     width:auto;max-width:100%;max-height:75vh;
@@ -248,12 +248,60 @@ header{padding:28px 0 18px}
 .short-detail-actions .short-like-count{
     color:#fff;font-size:11px;margin-top:-8px;
 }
-.short-detail-title{font-size:20px;line-height:1.8;margin:18px 0 8px}
-.short-detail-description{color:#aaaac0;font-size:13px;line-height:2;white-space:pre-wrap}
-.short-comments{
-    margin-top:28px;border-top:1px solid rgba(255,255,255,.08);padding-top:22px;
+
+/* SHORT COMMENTS BOTTOM SHEET */
+.short-comments-backdrop{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:10000;
+    background:rgba(0,0,0,.65);
+    backdrop-filter:blur(3px);
 }
-.short-comments h3{font-size:17px;margin-bottom:16px}
+.short-comments-backdrop.open{display:block}
+
+.short-comments{
+    display:none;
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:10001;
+    width:min(760px,100%);
+    max-height:78vh;
+    overflow-y:auto;
+    margin:0 auto;
+    padding:18px 18px 28px;
+    border:1px solid rgba(123,44,255,.35);
+    border-bottom:0;
+    border-radius:22px 22px 0 0;
+    background:#11111f;
+    box-shadow:0 -12px 45px rgba(0,0,0,.45);
+    transform:translateY(110%);
+    transition:transform .28s ease;
+}
+.short-comments.open{
+    transform:translateY(0);
+}
+.short-comments-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:18px;
+}
+.short-comments h3{font-size:17px;margin:0}
+.short-comments-close{
+    width:36px;
+    height:36px;
+    flex-shrink:0;
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:50%;
+    background:rgba(255,255,255,.08);
+    color:#fff;
+    font-size:23px;
+    cursor:pointer;
+}
 .short-comment-form{display:flex;flex-direction:column;gap:10px}
 .short-comment-input{
     width:100%;min-height:90px;resize:vertical;padding:13px;color:#fff;
@@ -277,6 +325,8 @@ header{padding:28px 0 18px}
 .short-comment-text{
     font-size:13px;color:#ddd;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;
 }
+.short-detail-title{font-size:20px;line-height:1.8;margin:18px 0 8px}
+.short-detail-description{color:#aaaac0;font-size:13px;line-height:2;white-space:pre-wrap}
 .short-detail-error{display:none;text-align:center;color:#ff9292;padding:35px 15px;line-height:2}
 
 /* LONG VIDEO COMMENTS */
@@ -391,6 +441,8 @@ footer{border-top:1px solid rgba(255,255,255,.06);padding:22px 0 28px;text-align
     .short-detail-player{max-height:75vh}
     .short-detail-actions{right:8px;gap:9px}
     .short-detail-actions button{width:42px;height:42px;font-size:20px}
+
+    .short-comments{padding:15px 13px 25px;max-height:82vh}
 }
 </style>
 </head>
@@ -481,7 +533,7 @@ footer{border-top:1px solid rgba(255,255,255,.06);padding:22px 0 28px;text-align
 
         <div id="shortDetailContent" style="display:none;">
 
-            <div class="short-detail-player-wrap">
+            <div class="short-detail-player-wrap" id="shortDetailPlayerWrap">
                 <video
                     id="shortDetailPlayer"
                     class="short-detail-player"
@@ -504,27 +556,6 @@ footer{border-top:1px solid rgba(255,255,255,.06);padding:22px 0 28px;text-align
 
             <h1 id="shortDetailTitle" class="short-detail-title"></h1>
             <p id="shortDetailDescription" class="short-detail-description"></p>
-
-            <div class="short-comments" id="shortCommentsSection">
-                <h3>💬 نظرات</h3>
-
-                <form id="shortCommentForm" class="short-comment-form">
-                    <textarea
-                        id="shortCommentInput"
-                        class="short-comment-input"
-                        maxlength="500"
-                        placeholder="نظر خودت رو بنویس..."
-                        required
-                    ></textarea>
-
-                    <button id="shortCommentSubmit" class="short-comment-submit" type="submit">
-                        ارسال نظر
-                    </button>
-                </form>
-
-                <div id="shortCommentsMessage" class="short-comments-message"></div>
-                <div id="shortCommentsList" class="short-comments-list"></div>
-            </div>
         </div>
     </div>
 </section>
@@ -535,6 +566,32 @@ footer{border-top:1px solid rgba(255,255,255,.06);padding:22px 0 28px;text-align
 </main>
 
 <footer>© 2026 ArsinGang — All Rights Reserved</footer>
+</div>
+
+<div class="short-comments-backdrop" id="shortCommentsBackdrop"></div>
+
+<div class="short-comments" id="shortCommentsSection">
+    <div class="short-comments-header">
+        <h3>💬 نظرات</h3>
+        <button class="short-comments-close" id="shortCommentsClose" type="button" aria-label="بستن نظرات">×</button>
+    </div>
+
+    <form id="shortCommentForm" class="short-comment-form">
+        <textarea
+            id="shortCommentInput"
+            class="short-comment-input"
+            maxlength="500"
+            placeholder="نظر خودت رو بنویس..."
+            required
+        ></textarea>
+
+        <button id="shortCommentSubmit" class="short-comment-submit" type="submit">
+            ارسال نظر
+        </button>
+    </form>
+
+    <div id="shortCommentsMessage" class="short-comments-message"></div>
+    <div id="shortCommentsList" class="short-comments-list"></div>
 </div>
 
 <div
@@ -634,6 +691,7 @@ const shortDetailSection = document.getElementById("shortDetailSection");
 const shortDetailError = document.getElementById("shortDetailError");
 const shortDetailContent = document.getElementById("shortDetailContent");
 const shortDetailPlayer = document.getElementById("shortDetailPlayer");
+const shortDetailPlayerWrap = document.getElementById("shortDetailPlayerWrap");
 const shortDetailTitle = document.getElementById("shortDetailTitle");
 const shortDetailDescription = document.getElementById("shortDetailDescription");
 const shortDetailActions = document.getElementById("shortDetailActions");
@@ -646,6 +704,8 @@ const shortCommentSubmit = document.getElementById("shortCommentSubmit");
 const shortCommentsMessage = document.getElementById("shortCommentsMessage");
 const shortCommentsList = document.getElementById("shortCommentsList");
 const shortCommentsSection = document.getElementById("shortCommentsSection");
+const shortCommentsBackdrop = document.getElementById("shortCommentsBackdrop");
+const shortCommentsClose = document.getElementById("shortCommentsClose");
 
 let adStarted = false;
 let adLoading = false;
@@ -655,6 +715,10 @@ let currentShortId = null;
 let currentShortLiked = false;
 let currentShortLikes = 0;
 let currentShortItem = null;
+let currentShortsList = [];
+let currentShortIndex = -1;
+let isNavigatingShort = false;
+let shortTouchStartY = 0;
 
 let currentVideoItem = null;
 let currentVideoLiked = false;
@@ -1715,6 +1779,7 @@ async function loadShortInteractions() {
 
 async function loadShortDetail(shortId) {
     showShortDetailMode();
+    closeShortComments();
 
     currentShortId = shortId;
     currentShortLiked = false;
@@ -1728,10 +1793,12 @@ async function loadShortDetail(shortId) {
 
     try {
         const shorts = await getShortsData();
-
-        const item = shorts.find(short =>
+        currentShortsList = shorts;
+        currentShortIndex = shorts.findIndex(short =>
             String(short.id || "").trim() === shortId
         );
+
+        const item = shorts[currentShortIndex];
 
         if (!item) {
             throw new Error("این شورت ویدیو در فهرست پیدا نشد.");
@@ -1783,6 +1850,36 @@ async function loadShortDetail(shortId) {
     }
 }
 
+/* ================= SHORT COMMENTS PANEL ================= */
+
+function openShortComments() {
+    if (
+        !currentShortItem ||
+        currentShortItem.comment !== true
+    ) return;
+
+    shortCommentsBackdrop.classList.add("open");
+    shortCommentsSection.classList.add("open");
+    document.body.style.overflow = "hidden";
+
+    setTimeout(() => {
+        shortCommentInput.focus({ preventScroll: true });
+    }, 250);
+}
+
+function closeShortComments() {
+    shortCommentsBackdrop.classList.remove("open");
+    shortCommentsSection.classList.remove("open");
+
+    if (!videoModal.classList.contains("open")) {
+        document.body.style.overflow = "";
+    }
+}
+
+shortCommentButton.addEventListener("click", openShortComments);
+shortCommentsClose.addEventListener("click", closeShortComments);
+shortCommentsBackdrop.addEventListener("click", closeShortComments);
+
 /* ================= SHORT LIKE ================= */
 
 shortLikeButton.addEventListener("click", async function () {
@@ -1793,6 +1890,7 @@ shortLikeButton.addEventListener("click", async function () {
     if (!token) {
         shortCommentsMessage.textContent =
             "برای لایک کردن باید ابتدا وارد حساب کاربری خودت بشی.";
+        openShortComments();
         return;
     }
 
@@ -1832,21 +1930,6 @@ shortLikeButton.addEventListener("click", async function () {
     } finally {
         shortLikeButton.disabled = false;
     }
-});
-
-/* ================= SHORT COMMENT BUTTON ================= */
-
-shortCommentButton.addEventListener("click", function () {
-    if (shortCommentsSection.style.display === "none") return;
-
-    shortCommentsSection.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-
-    setTimeout(() => {
-        shortCommentInput.focus();
-    }, 350);
 });
 
 /* ================= SHORT COMMENTS ================= */
@@ -1898,6 +1981,104 @@ shortCommentForm.addEventListener("submit", async function (event) {
             error.message || "ارسال نظر با مشکل مواجه شد.";
     } finally {
         shortCommentSubmit.disabled = false;
+    }
+});
+
+/* ================= SHORT NAVIGATION ================= */
+
+async function navigateShort(direction) {
+    if (
+        isNavigatingShort ||
+        currentShortIndex < 0 ||
+        !currentShortsList.length ||
+        shortCommentsSection.classList.contains("open")
+    ) return;
+
+    const nextIndex = currentShortIndex + direction;
+
+    if (nextIndex < 0 || nextIndex >= currentShortsList.length) {
+        return;
+    }
+
+    const nextShort = currentShortsList[nextIndex];
+
+    if (!nextShort || !nextShort.id) return;
+
+    isNavigatingShort = true;
+
+    try {
+        const nextId = String(nextShort.id).trim();
+
+        window.history.pushState(
+            { shortId: nextId },
+            "",
+            "/videos/" + encodeURIComponent(nextId)
+        );
+
+        await loadShortDetail(nextId);
+
+        if (shortDetailPlayer.src) {
+            shortDetailPlayer.play().catch(() => {});
+        }
+    } finally {
+        setTimeout(() => {
+            isNavigatingShort = false;
+        }, 650);
+    }
+}
+
+/* اسکرول با چرخ موس */
+shortDetailPlayerWrap.addEventListener("wheel", function (event) {
+    if (
+        shortCommentsSection.classList.contains("open") ||
+        isNavigatingShort
+    ) return;
+
+    if (Math.abs(event.deltaY) < 20) return;
+
+    event.preventDefault();
+
+    if (event.deltaY > 0) {
+        navigateShort(1);
+    } else {
+        navigateShort(-1);
+    }
+}, { passive: false });
+
+/* اسکرول لمسی موبایل */
+shortDetailPlayerWrap.addEventListener("touchstart", function (event) {
+    if (event.touches.length !== 1) return;
+    shortTouchStartY = event.touches[0].clientY;
+}, { passive: true });
+
+shortDetailPlayerWrap.addEventListener("touchend", function (event) {
+    if (
+        shortCommentsSection.classList.contains("open") ||
+        isNavigatingShort ||
+        !shortTouchStartY ||
+        !event.changedTouches.length
+    ) return;
+
+    const touchEndY = event.changedTouches[0].clientY;
+    const difference = shortTouchStartY - touchEndY;
+
+    shortTouchStartY = 0;
+
+    if (Math.abs(difference) < 65) return;
+
+    if (difference > 0) {
+        navigateShort(1);
+    } else {
+        navigateShort(-1);
+    }
+}, { passive: true });
+
+/* پشتیبانی از دکمه برگشت مرورگر */
+window.addEventListener("popstate", function () {
+    const shortId = getShortIdFromPath();
+
+    if (shortId) {
+        loadShortDetail(shortId);
     }
 });
 
