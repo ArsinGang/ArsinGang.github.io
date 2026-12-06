@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ArsinGang | Mini Games</title>
+<title> | Mini Games</title>
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23140825'/%3E%3Cpath d='M32 5 55 18 32 31 9 18Z' fill='%239b5cff'/%3E%3Cpath d='M9 18 32 31 32 57 9 44Z' fill='%235a20b8'/%3E%3Cpath d='M55 18 32 31 32 57 55 44Z' fill='%237b2cff'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='17' font-weight='900' text-anchor='middle' fill='white' stroke='%233b147a' stroke-width='.5'%3EAG%3C/text%3E%3C/svg%3E">
 
@@ -129,74 +129,6 @@ function checkGuess(){
  }
 
  document.getElementById('guessScore').textContent='امتیاز: '+guessPoints;
-}
-
-// آزمون Minecraft
-const questions=[
- {q:'کدام موجود در Minecraft انفجار می‌کند؟',a:['Creeper','Cow','Villager'],c:0},
- {q:'برای ساخت میز کار به چه چیزی نیاز داری؟',a:['سنگ','تخته چوب','آهن'],c:1},
- {q:'الماس معمولاً در کدام جهان پیدا می‌شود؟',a:['Nether','Overworld','End'],c:1},
- {q:'کدام موجود در Nether زندگی می‌کند؟',a:['Ghast','Pig','Sheep'],c:0},
- {q:'برای رفتن به End معمولاً به چه چیزی نیاز داری؟',a:['Eye of Ender','Boat','Bucket'],c:0}
-];
-
-let qi=-1,quizPoints=0,answered=false;
-let questionOrder=[];
-let questionIndex=0;
-
-function shuffleQuestions(){
- questionOrder=questions.map((_,i)=>i);
-
- for(let i=questionOrder.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1));
-  [questionOrder[i],questionOrder[j]]=
-  [questionOrder[j],questionOrder[i]];
- }
-
- questionIndex=0;
-}
-
-function nextQuestion(){
- if(questionIndex>=questionOrder.length){
-  shuffleQuestions();
- }
-
- qi=questionOrder[questionIndex];
- questionIndex++;
-
- answered=false;
-
- const q=questions[qi];
-
- document.getElementById('question').textContent=q.q;
- document.getElementById('quizResult').textContent='';
-
- const box=document.getElementById('answers');
- box.innerHTML='';
-
- q.a.forEach((answer,index)=>{
-  const b=document.createElement('button');
-  b.textContent=answer;
-  b.onclick=()=>answerQuiz(index);
-  box.appendChild(b);
- });
-}
-
-function answerQuiz(index){
- if(answered)return;
-
- answered=true;
-
- const q=questions[qi];
-
- if(index===q.c){
-  quizPoints++;
-  document.getElementById('quizResult').textContent='✅ درست گفتی!';
- }else{
-  document.getElementById('quizResult').textContent='❌ جواب درست: '+q.a[q.c];
- }
-
- document.getElementById('quizScore').textContent='امتیاز: '+quizPoints;
 }
 
 // سنگ کاغذ قیچی
