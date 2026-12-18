@@ -929,63 +929,17 @@ function getThumbnail(item) {
     return "/videos/thumbnails/" + thumbnail;
 }
 
+/* ================= APARAT EMBED URL ================= */
 
-/* ================= VIDEO EMBED URL ================= */
-
-function getVideoEmbedURL(item) {
-    const videoUrl = String(item.url || "").trim();
-    const embed = String(item.embed || "").trim();
-
-    // اگر داخل JSON کد iframe وجود دارد، آدرس src را استخراج کن
-    if (embed) {
-        const match = embed.match(/src\s*=\s*["']([^"']+)["']/i);
-
-        if (match && /^https?:\/\//i.test(match[1])) {
-            return match[1];
-        }
-
-        if (/^https?:\/\//i.test(embed)) {
-            return embed;
-        }
-    }
-
-    // تشخیص ویدیوهای یوتیوب
-    try {
-        const url = new URL(videoUrl);
-
-        if (
-            url.hostname === "youtu.be" ||
-            url.hostname.endsWith("youtube.com") ||
-            url.hostname.endsWith("youtube-nocookie.com")
-        ) {
-            let id = "";
-
-            if (url.hostname === "youtu.be") {
-                id = url.pathname.split("/").filter(Boolean)[0] || "";
-            } else if (url.pathname === "/watch") {
-                id = url.searchParams.get("v") || "";
-            } else {
-                const parts = url.pathname.split("/").filter(Boolean);
-                if (["embed", "shorts", "live"].includes(parts[0])) {
-                    id = parts[1] || "";
-                }
-            }
-
-            if (/^[a-zA-Z0-9_-]{11}$/.test(id)) {
-                return "https://www.youtube.com/embed/" + id;
-            }
-        }
-    } catch (error) {}
-
-    // ویدیوهای آپارات
+function getAparatEmbedURL(item) {
     const id = String(item.id || "").trim();
 
-    if (/^[a-zA-Z0-9_-]+$/.test(id)) {
-        return "https://www.aparat.com/video/video/embed/videohash/" +
-            encodeURIComponent(id) + "/vt/frame";
+    if (!/^[a-zA-Z0-9_-]+$/.test(id)) {
+        return "";
     }
 
-    return "";
+    return "https://www.aparat.com/video/video/embed/videohash/" +
+        encodeURIComponent(id) + "/vt/frame";
 }
 
 /* ================= VIDEO COMMENTS RENDER ================= */
